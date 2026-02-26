@@ -1,0 +1,21 @@
+{
+  "name": "@meteotrack/ctx-config",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf lib",
+    "test": "echo 'No tests yet'"
+  },
+  "dependencies": {
+    "@meteotrack/shared": "*",
+    "@meteotrack/shared-kernel": "*",
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

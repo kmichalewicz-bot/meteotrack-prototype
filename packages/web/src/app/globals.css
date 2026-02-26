@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary-0: #a6a6a6;
+    --color-primary-50: #afafaf;
+    --color-primary-100: #bababa;
+    --color-primary-200: #c5c5c5;
+    --color-primary-300: #d4d4d4;
+    --color-primary-400: #dddddd;
+    --color-primary-500: #e6e6e6;
+    --color-primary-600: #f0f0f0;
+    --color-primary-700: #fafafa;
+    --color-primary-800: #fdfdfd;
+    --color-primary-900: #fef9f9;
+    --color-primary-950: #fdfcfc;
+
+    --color-secondary-0: #141414;
+    --color-secondary-50: #171717;
+    --color-secondary-100: #1f1f1f;
+    --color-secondary-200: #272727;
+    --color-secondary-300: #2c2c2c;
+    --color-secondary-400: #383939;
+    --color-secondary-500: #3f4040;
+    --color-secondary-600: #565656;
+    --color-secondary-700: #6e6e6e;
+    --color-secondary-800: #878787;
+    --color-secondary-900: #969696;
+    --color-secondary-950: #a4a4a4;
+
+    --color-tertiary-0: #6c3d13;
+    --color-tertiary-50: #6c3d13;
+    --color-tertiary-100: #824917;
+    --color-tertiary-200: #b4621a;
+    --color-tertiary-300: #d7751f;
+    --color-tertiary-400: #e78128;
+    --color-tertiary-500: #fb9d4b;
+    --color-tertiary-600: #fdb474;
+    --color-tertiary-700: #fed1aa;
+    --color-tertiary-800: #ffe9d5;
+    --color-tertiary-900: #fff2e5;
+    --color-tertiary-950: #fffaf5;
+
+    --color-error-0: #531313;
+    --color-error-50: #7f1d1d;
+    --color-error-100: #991b1b;
+    --color-error-200: #b91c1c;
+    --color-error-300: #dc2626;
+    --color-error-400: #e63535;
+    --color-error-500: #ef4444;
+    --color-error-600: #f96160;
+    --color-error-700: #e55b5a;
+    --color-error-800: #fecaca;
+    --color-error-900: #fee2e2;
+    --color-error-950: #fee9e9;
+
+    --color-success-0: #1b3224;
+    --color-success-50: #14532d;
+    --color-success-100: #166534;
+    --color-success-200: #206f3e;
+    --color-success-300: #2a7948;
+    --color-success-400: #348352;
+    --color-success-500: #489766;
+    --color-success-600: #66b584;
+    --color-success-700: #84d3a2;
+    --color-success-800: #a2f1c0;
+    --color-success-900: #caffe8;
+    --color-success-950: #e4fff4;
+
+    --color-warning-0: #542d12;
+    --color-warning-50: #6c3813;
+    --color-warning-100: #824417;
+    --color-warning-200: #b45a1a;
+    --color-warning-300: #d76c1f;
+    --color-warning-400: #e77828;
+    --color-warning-500: #fb954b;
+    --color-warning-600: #fdad74;
+    --color-warning-700: #fecdaa;
+    --color-warning-800: #ffe7d5;
+    --color-warning-900: #fff4ed;
+    --color-warning-950: #fff9f5;
+
+    --color-info-0: #032638;
+    --color-info-50: #05405d;
+    --color-info-100: #075a83;
+    --color-info-200: #0973a8;
+    --color-info-300: #0b8dcd;
+    --color-info-400: #0da6f2;
+    --color-info-500: #32b4f4;
+    --color-info-600: #57c2f6;
+    --color-info-700: #7ccff8;
+    --color-info-800: #a2ddfa;
+    --color-info-900: #c7ebfc;
+    --color-info-950: #ecf8fe;
+
+    --color-typography-0: #171717;
+    --color-typography-50: #262627;
+    --color-typography-100: #404040;
+    --color-typography-200: #525252;
+    --color-typography-300: #737373;
+    --color-typography-400: #8c8c8c;
+    --color-typography-500: #a3a3a3;
+    --color-typography-600: #d4d4d4;
+    --color-typography-700: #dbdbdc;
+    --color-typography-800: #e5e5e5;
+    --color-typography-900: #f5f5f5;
+    --color-typography-950: #fefeff;
+
+    --color-outline-0: #1a1717;
+    --color-outline-50: #272624;
+    --color-outline-100: #414141;
+    --color-outline-200: #535252;
+    --color-outline-300: #737474;
+    --color-outline-400: #8c8d8d;
+    --color-outline-500: #a5a3a3;
+    --color-outline-600: #d3d3d3;
+    --color-outline-700: #dddcdb;
+    --color-outline-800: #e6e6e6;
+    --color-outline-900: #f3f3f3;
+    --color-outline-950: #fdfefe;
+
+    --color-background-0: #ffffff;
+    --color-background-50: #f6f6f6;
+    --color-background-100: #f2f1f1;
+    --color-background-200: #e5e4e4;
+    --color-background-300: #d5d4d4;
+    --color-background-400: #a2a3a3;
+    --color-background-500: #8e8e8e;
+    --color-background-600: #747474;
+    --color-background-700: #535252;
+    --color-background-800: #414040;
+    --color-background-900: #272625;
+    --color-background-950: #121212;
+    --color-background-error: #fee9e9;
+    --color-background-warning: #fff9f5;
+    --color-background-success: #e4fff4;
+    --color-background-muted: #f6f6f6;
+    --color-background-info: #ecf8fe;
+
+    --color-indicator-primary: #f7f7f7;
+    --color-indicator-info: #a1c7f5;
+    --color-indicator-error: #e84645;
+  }
+
+  body {
+    font-family: var(--font-body), 'Source Sans 3', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #FAF7F3;
+    color: #2D1B0E;
+  }
+}
+
+@layer utilities {
+  .stagger-1 { animation-delay: 80ms; }
+  .stagger-2 { animation-delay: 160ms; }
+  .stagger-3 { animation-delay: 240ms; }
+  .stagger-4 { animation-delay: 320ms; }
+  .stagger-5 { animation-delay: 400ms; }
+  .stagger-6 { animation-delay: 480ms; }
+}
+
+/* Hide Mapbox logo & attribution on mini-map thumbnails + logo on full map */
+.field-minimap .mapboxgl-ctrl-logo,
+.field-minimap .mapboxgl-ctrl-attrib,
+.field-map .mapboxgl-ctrl-logo {
+  display: none !important;
+}

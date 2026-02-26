@@ -1,0 +1,116 @@
+{
+  "name": "Meteotrack: Quote Follow-Up",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "crm-quote-sent",
+        "responseMode": "onReceived",
+        "responseData": "allEntries"
+      },
+      "name": "Webhook: Quote Sent",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "days",
+        "resume": "timeInterval"
+      },
+      "name": "Wait 3 Days",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://europe-west1-meteotrack-master.cloudfunctions.net/crmGetQuote",
+        "method": "POST",
+        "body": {
+          "quoteId": "={{ $json.payload.quoteId }}"
+        }
+      },
+      "name": "Read Quote Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "value2": "viewed",
+              "operation": "notEqual"
+            }
+          ]
+        }
+      },
+      "name": "IF Not Viewed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://europe-west1-meteotrack-master.cloudfunctions.net/commSendMessage",
+        "method": "POST",
+        "body": {
+          "channel": "whatsapp",
+          "to": "={{ $json.payload.contactPhone }}",
+          "body": "Dzien dobry! Przyslalismy Panu/Pani oferte na produkty Meteotrack. Czy mial/a Pan/Pani okazje ja przejrzec?"
+        }
+      },
+      "name": "WhatsApp Reminder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1050, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "value2": "accepted",
+              "operation": "notEqual"
+            }
+          ]
+        }
+      },
+      "name": "IF Viewed Not Accepted",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1050, 400]
+    },
+    {
+      "parameters": {
+        "url": "https://chat.googleapis.com/v1/spaces/SPACE_ID/messages?key=WEBHOOK_KEY",
+        "method": "POST",
+        "body": {
+          "text": "Oferta {{ $json.payload.quoteId }} dla {{ $json.payload.contactName }} przejrzana ale nieakceptowana. Warto zadzwonic!"
+        }
+      },
+      "name": "Notify Agent (Google Chat)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1250, 400]
+    }
+  ],
+  "connections": {
+    "Webhook: Quote Sent": { "main": [[{ "node": "Wait 3 Days", "type": "main", "index": 0 }]] },
+    "Wait 3 Days": { "main": [[{ "node": "Read Quote Status", "type": "main", "index": 0 }]] },
+    "Read Quote Status": { "main": [[{ "node": "IF Not Viewed", "type": "main", "index": 0 }]] },
+    "IF Not Viewed": {
+      "main": [
+        [{ "node": "WhatsApp Reminder", "type": "main", "index": 0 }],
+        [{ "node": "IF Viewed Not Accepted", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF Viewed Not Accepted": { "main": [[{ "node": "Notify Agent (Google Chat)", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "timezone": "Europe/Warsaw" }
+}

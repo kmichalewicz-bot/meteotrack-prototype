@@ -1,0 +1,126 @@
+{
+  "name": "Meteotrack: Weather Alert Notifications",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "triggerAtHour": 7 }] }
+      },
+      "name": "Schedule: Daily 7:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=52.23&longitude=21.01&daily=temperature_2m_min,temperature_2m_max,precipitation_sum,windspeed_10m_max&timezone=Europe/Warsaw",
+        "method": "GET"
+      },
+      "name": "GET Weather Alerts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.daily.temperature_2m_min[0] }}",
+              "value2": 0,
+              "operation": "smallerEqual"
+            }
+          ]
+        }
+      },
+      "name": "IF Frost Alert",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://europe-west1-meteotrack-master.cloudfunctions.net/crmListContacts",
+        "method": "POST",
+        "body": {
+          "filters": { "tags": ["orchard", "frost-alert"] },
+          "limit": 100
+        }
+      },
+      "name": "Lookup Contacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "contacts"
+      },
+      "name": "Split Contacts",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [1050, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://europe-west1-meteotrack-master.cloudfunctions.net/commSendMessage",
+        "method": "POST",
+        "body": {
+          "channel": "whatsapp",
+          "to": "={{ $json.phone }}",
+          "body": "ALERT PRZYMROZKOWY! Min. temp. {{ $json.daily.temperature_2m_min[0] }}C jutro. Zalecamy ochrone sadu. Szczegoly w aplikacji Meteotrack."
+        }
+      },
+      "name": "WhatsApp Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1250, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.tags.includes('orchard') }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "name": "IF Orchard + Frost",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1250, 500]
+    },
+    {
+      "parameters": {
+        "url": "https://europe-west1-meteotrack-master.cloudfunctions.net/commInitiateCall",
+        "method": "POST",
+        "body": {
+          "contactId": "={{ $json.contactId }}",
+          "contactName": "={{ $json.name }}",
+          "contactPhone": "={{ $json.phone }}"
+        }
+      },
+      "name": "Voice Call (Urgent)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1450, 500]
+    }
+  ],
+  "connections": {
+    "Schedule: Daily 7:00": { "main": [[{ "node": "GET Weather Alerts", "type": "main", "index": 0 }]] },
+    "GET Weather Alerts": { "main": [[{ "node": "IF Frost Alert", "type": "main", "index": 0 }]] },
+    "IF Frost Alert": { "main": [[{ "node": "Lookup Contacts", "type": "main", "index": 0 }]] },
+    "Lookup Contacts": { "main": [[{ "node": "Split Contacts", "type": "main", "index": 0 }]] },
+    "Split Contacts": {
+      "main": [
+        [
+          { "node": "WhatsApp Alert", "type": "main", "index": 0 },
+          { "node": "IF Orchard + Frost", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "IF Orchard + Frost": { "main": [[{ "node": "Voice Call (Urgent)", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "timezone": "Europe/Warsaw" }
+}

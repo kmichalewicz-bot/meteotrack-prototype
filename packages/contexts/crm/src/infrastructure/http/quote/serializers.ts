@@ -1,0 +1,117 @@
+import type { Quote } from '../../../domain/entities/Quote';
+import type { QuoteDto, QuotePublicDto } from './dtos/QuoteQueryDto';
+
+export function serializeQuote(quote: Quote): QuoteDto {
+  return {
+    id: quote.id as string,
+    quoteNumber: quote.quoteNumber,
+    version: quote.version,
+    dealId: quote.dealId as string,
+    companyId: quote.companyId as string,
+    contactId: quote.contactId as string,
+    ownerId: quote.ownerId as string,
+    title: quote.title,
+    season: quote.season,
+    lineItems: quote.lineItems.map((li) => ({
+      ...li,
+      productId: li.productId as string,
+    })),
+    fieldScopes: quote.fieldScopes.map((fs) => ({
+      fieldId: fs.fieldId,
+      fieldName: fs.fieldName,
+      areaHa: fs.areaHa,
+      zones: fs.zones.map((z) => ({
+        ...z,
+        products: z.products.map((p) => ({ ...p, productId: p.productId as string })),
+      })),
+      subtotalNet: fs.subtotalNet,
+      subtotalVat: fs.subtotalVat,
+      subtotalGross: fs.subtotalGross,
+    })),
+    paymentSchedule: quote.paymentSchedule.map((ps) => ({
+      name: ps.name,
+      dueDate: ps.dueDate,
+      amount: ps.amount,
+      sortOrder: ps.sortOrder,
+    })),
+    subtotalNet: quote.subtotalNet,
+    discountType: quote.discountType,
+    discountValue: quote.discountValue,
+    discountAmount: quote.discountAmount,
+    totalNet: quote.totalNet,
+    vatAmount: quote.vatAmount,
+    totalGross: quote.totalGross,
+    validUntil: quote.validUntil,
+    paymentTerms: quote.paymentTerms,
+    notes: quote.notes,
+    status: quote.status,
+    sentAt: quote.sentAt,
+    viewedAt: quote.viewedAt,
+    acceptedAt: quote.acceptedAt,
+    rejectedAt: quote.rejectedAt,
+    pdfUrl: quote.pdfUrl,
+    shareToken: quote.shareToken,
+    templateId: quote.templateId,
+    createdAt: quote.createdAt,
+    updatedAt: quote.updatedAt,
+  };
+}
+
+/** Public view — strips internal cost/margin fields from line items */
+export function serializeQuotePublic(quote: Quote): QuotePublicDto {
+  return {
+    id: quote.id as string,
+    quoteNumber: quote.quoteNumber,
+    version: quote.version,
+    companyId: quote.companyId as string,
+    contactId: quote.contactId as string,
+    title: quote.title,
+    season: quote.season,
+    lineItems: quote.lineItems.map((li) => ({
+      id: li.id,
+      productName: li.productName,
+      description: li.description,
+      farmName: li.farmName,
+      quantity: li.quantity,
+      quantityUnit: li.quantityUnit,
+      unitPriceNet: li.unitPriceNet,
+      discountPercent: li.discountPercent,
+      discountAmount: li.discountAmount,
+      totalNet: li.totalNet,
+      vatRate: li.vatRate,
+      vatAmount: li.vatAmount,
+      totalGross: li.totalGross,
+      sortOrder: li.sortOrder,
+      // unitCost, totalCost, marginNet intentionally excluded
+    })),
+    fieldScopes: quote.fieldScopes.map((fs) => ({
+      fieldId: fs.fieldId,
+      fieldName: fs.fieldName,
+      areaHa: fs.areaHa,
+      zones: fs.zones.map((z) => ({
+        ...z,
+        products: z.products.map((p) => ({ ...p, productId: p.productId as string })),
+      })),
+      subtotalNet: fs.subtotalNet,
+      subtotalVat: fs.subtotalVat,
+      subtotalGross: fs.subtotalGross,
+    })),
+    paymentSchedule: quote.paymentSchedule.map((ps) => ({
+      name: ps.name,
+      dueDate: ps.dueDate,
+      amount: ps.amount,
+      sortOrder: ps.sortOrder,
+    })),
+    subtotalNet: quote.subtotalNet,
+    discountType: quote.discountType,
+    discountValue: quote.discountValue,
+    discountAmount: quote.discountAmount,
+    totalNet: quote.totalNet,
+    vatAmount: quote.vatAmount,
+    totalGross: quote.totalGross,
+    validUntil: quote.validUntil,
+    paymentTerms: quote.paymentTerms,
+    notes: quote.notes,
+    status: quote.status,
+  };
+}

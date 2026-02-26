@@ -1,0 +1,835 @@
+{
+  "metadata": {
+    "date": "2026-02-03",
+    "description": "Analiza konkurencji AgriTech - zestawienie funkcjonalnosci 8 platform",
+    "categories": 14
+  },
+  "platforms": [
+    {
+      "name": "OneSoil",
+      "url": "https://onesoil.ai",
+      "app_url": "https://app.onesoil.ai",
+      "country": "Belarus/Global",
+      "pricing": {
+        "model": "freemium",
+        "free_tier": true,
+        "b2b_pricing": "na zapytanie"
+      },
+      "features": {
+        "satellite_maps": {
+          "available": true,
+          "ndvi": true,
+          "ndre": false,
+          "update_frequency": "kilka dni (Sentinel)",
+          "productivity_zones": true,
+          "historical_data": "od 2017 (B2B)",
+          "high_resolution": false,
+          "crop_recognition_ai": true,
+          "crop_types": 12,
+          "accuracy": "F1 0.92-0.96",
+          "resolution": "5x5m (B2B boundaries)"
+        },
+        "field_management": {
+          "available": true,
+          "draw_on_map": true,
+          "import_shapefile": true,
+          "auto_boundary_detection": true,
+          "field_grouping": true,
+          "seasons": true
+        },
+        "crop_rotation": {
+          "available": true,
+          "auto_allocation": true,
+          "history": false
+        },
+        "variable_rate_application": {
+          "available": true,
+          "machine_compatibility": true,
+          "fertilization_optimization": false
+        },
+        "weather": {
+          "available": true,
+          "forecast": true,
+          "historical_data": true,
+          "gdd": true,
+          "accumulated_precipitation": true,
+          "meteo_stations_iot": false,
+          "weather_alerts": false
+        },
+        "scouting": {
+          "available": true,
+          "field_notes": true,
+          "photos": true,
+          "mobile_scouting": true
+        },
+        "soil_analysis": {
+          "available": false
+        },
+        "irrigation": {
+          "available": false
+        },
+        "reports": {
+          "available": false,
+          "profitability_analysis": false,
+          "compliance": false,
+          "cost_tracking": false
+        },
+        "mobile": {
+          "ios": true,
+          "android": true,
+          "offline": false
+        },
+        "ai_automation": {
+          "ai_recommendations": true,
+          "automatic_alerts": false,
+          "yield_estimation": true
+        },
+        "integrations": {
+          "john_deere": false,
+          "api_partners": true,
+          "iot_sensors": false,
+          "erp": false,
+          "formats": ["GeoJSON", "GeoServer API", "GeoTIFF", "GeoPackage"]
+        },
+        "collaboration": {
+          "multi_user": true,
+          "workspace_invites": true,
+          "employee_management": false
+        },
+        "sustainability": {
+          "carbon_credits": false,
+          "sustainability_scoring": false,
+          "carbon_farming": false
+        }
+      },
+      "unique_features": [
+        "Darmowa aplikacja bez reklam",
+        "Auto-detekcja granic pol AI (1 klik, 5x5m)",
+        "Rozpoznawanie 12 typow upraw z ML",
+        "B2B analytics: Field Boundaries, Crop ID, Productivity Zones, Biomass Score"
+      ]
+    },
+    {
+      "name": "SatAgro",
+      "url": "https://satagro.pl",
+      "app_url": "https://app.satagro.pl",
+      "country": "Polska",
+      "pricing": {
+        "model": "subscription",
+        "free_tier": true,
+        "plans": [
+          {"name": "Starter", "price": "gratis", "limit": "1 pole do 50 ha"},
+          {"name": "Professional", "price": "20 PLN/ha/rok", "features": "monitoring, strefy zarzadzania, mapy aplikacyjne, opt. badan gleby"},
+          {"name": "Premium", "price": "30 PLN/ha/rok", "features": "Professional + Planet Labs 3m, IoT, doradztwo"},
+          {"name": "Expert", "price": "40 PLN/ha/rok", "features": "Premium + warunkowosc, ekoschematow, rentownosc"}
+        ],
+        "multi_year_discounts": true
+      },
+      "features": {
+        "satellite_maps": {
+          "available": true,
+          "ndvi": true,
+          "ndre": true,
+          "update_frequency": "zalezna od zachmurzenia i satelity",
+          "productivity_zones": true,
+          "historical_data": "od 2002 (wykresy)",
+          "high_resolution": true,
+          "high_resolution_provider": "Planet Labs 3m (Premium)",
+          "crop_recognition_ai": false
+        },
+        "field_management": {
+          "available": true,
+          "draw_on_map": true,
+          "import_shapefile": true,
+          "auto_boundary_detection": false,
+          "field_grouping": false,
+          "seasons": true
+        },
+        "crop_rotation": {
+          "available": false,
+          "history": true
+        },
+        "variable_rate_application": {
+          "available": true,
+          "machine_compatibility": true,
+          "fertilization_optimization": true,
+          "compatible_machines": "John Deere + inne producenci"
+        },
+        "weather": {
+          "available": true,
+          "forecast": true,
+          "historical_data": true,
+          "gdd": true,
+          "accumulated_precipitation": true,
+          "meteo_stations_iot": true,
+          "weather_alerts": true
+        },
+        "scouting": {
+          "available": true,
+          "field_notes": true,
+          "photos": false,
+          "mobile_scouting": true
+        },
+        "soil_analysis": {
+          "available": true,
+          "sample_optimization": true,
+          "results_visualization": true,
+          "sensors_iot": false,
+          "drone_testing": false
+        },
+        "irrigation": {
+          "available": true,
+          "water_deficit_monitoring": true,
+          "status": "beta"
+        },
+        "reports": {
+          "available": true,
+          "export_formats": "standardowe formaty",
+          "profitability_analysis": true,
+          "profitability_status": "beta",
+          "compliance": true,
+          "compliance_details": "warunkowosc, ekoschematow (Expert)",
+          "cost_tracking": false
+        },
+        "mobile": {
+          "ios": true,
+          "android": true,
+          "offline": false
+        },
+        "ai_automation": {
+          "ai_recommendations": false,
+          "automatic_alerts": true,
+          "alert_types": ["temperatura", "rozwoj uprawy", "opady"],
+          "yield_estimation": true,
+          "yield_estimation_status": "beta"
+        },
+        "integrations": {
+          "john_deere": true,
+          "john_deere_details": "Operations Center",
+          "api_partners": false,
+          "iot_sensors": true,
+          "erp": false,
+          "drone_imagery": true
+        },
+        "collaboration": {
+          "multi_user": false,
+          "workspace_invites": false,
+          "employee_management": false
+        },
+        "sustainability": {
+          "carbon_credits": false,
+          "sustainability_scoring": false,
+          "carbon_farming": true,
+          "carbon_farming_details": "Ekoschematow Rolnictwo Weglowe (Expert)"
+        }
+      },
+      "unique_features": [
+        "Najstarszy gracz na rynku (od 2015)",
+        "Planet Labs 3m w planie Premium",
+        "Kompleksowe plany nawozenia z integracja analiz glebowych",
+        "Deficyt wodny gleby (beta)",
+        "Najdluzsze dane historyczne (od 2002)",
+        "Dostepnosc w wielu krajach z lokalnymi instancjami"
+      ]
+    },
+    {
+      "name": "Cropwise",
+      "url": "https://www.cropwise.com",
+      "country": "Szwajcaria (Syngenta)/Global",
+      "pricing": {
+        "model": "enterprise/na zapytanie",
+        "free_tier": false
+      },
+      "features": {
+        "satellite_maps": {
+          "available": true,
+          "ndvi": true,
+          "product_name": "Cropwise Imagery",
+          "historical_comparisons": true
+        },
+        "field_management": {
+          "available": true,
+          "product_name": "Cropwise Operations",
+          "real_time_monitoring": true
+        },
+        "crop_rotation": {
+          "available": false
+        },
+        "variable_rate_application": {
+          "available": true,
+          "product_name": "Cropwise Planting",
+          "seed_optimization": true,
+          "hybrid_optimization": true
+        },
+        "weather": {
+          "available": false
+        },
+        "scouting": {
+          "available": true,
+          "product_name": "Cropwise Operations"
+        },
+        "soil_analysis": {
+          "available": false
+        },
+        "irrigation": {
+          "available": false
+        },
+        "reports": {
+          "available": true,
+          "profitability_analysis": false,
+          "compliance": false,
+          "cost_tracking": true,
+          "product_name": "Cropwise Financials"
+        },
+        "mobile": {
+          "ios": true,
+          "android": true,
+          "offline": false
+        },
+        "ai_automation": {
+          "ai_recommendations": true,
+          "products": ["Seed Selector", "Spray Assist", "Protector"],
+          "seed_selector": "personalizowane rekomendacje nasion per pole",
+          "spray_assist": "dobor technik aplikacji w terenie",
+          "protector": "wsparcie decyzji agronomicznych"
+        },
+        "integrations": {
+          "john_deere": false,
+          "api_partners": false,
+          "iot_sensors": false,
+          "erp": false
+        },
+        "collaboration": {
+          "multi_user": false
+        },
+        "sustainability": {
+          "carbon_credits": false,
+          "sustainability_scoring": true,
+          "product_name": "Cropwise Sustainability"
+        }
+      },
+      "products": [
+        "Operations",
+        "Commodity Pro",
+        "Protector",
+        "Planting",
+        "Imagery",
+        "Spray Assist",
+        "Seed Selector",
+        "Sustainability",
+        "Financials",
+        "Cropwise Grower"
+      ],
+      "poland_products": ["Operations", "Spray Assist", "Commodity Pro", "Seed Selector"],
+      "global_reach": "70M+ hectares",
+      "unique_features": [
+        "Ekosystem Syngenta - integracja z nasiennikiem i srodkami ochrony roslin",
+        "Seed Selector - personalizowane rekomendacje nasion",
+        "Spray Assist - dobor technik oprysku w terenie",
+        "Commodity Pro - zabezpieczenie ceny commodity",
+        "70M+ ha globalnie"
+      ]
+    },
+    {
+      "name": "Nirby",
+      "url": "https://nirby.ai",
+      "country": "Polska",
+      "pricing": {
+        "model": "credit-based",
+        "free_tier": false,
+        "tiers": [
+          {"range": "do 50 ha", "price": "50 EUR/ha"},
+          {"range": "do 200 ha", "price": "40 EUR/ha"},
+          {"range": "powyzej 200 ha", "price": "30 EUR/ha"}
+        ]
+      },
+      "features": {
+        "satellite_maps": {
+          "available": true,
+          "ndvi": true,
+          "ndvi_types": ["absolutny", "kontrastowy"],
+          "update_frequency": "co 3-5 dni",
+          "productivity_zones": true,
+          "historical_data": "15+ lat"
+        },
+        "field_management": {
+          "available": true,
+          "draw_on_map": true,
+          "import_shapefile": true,
+          "field_grouping": true,
+          "seasons": true
+        },
+        "crop_rotation": {
+          "available": true,
+          "main_crops": true,
+          "cover_crops": true,
+          "post_harvest_residues": true
+        },
+        "variable_rate_application": {
+          "available": true,
+          "auto_mode": true,
+          "manual_mode": true,
+          "isoxml_v3_v4": true,
+          "fertilization_optimization": true,
+          "elements": ["N", "P2O5", "K2O", "MgO", "CaO"],
+          "cost_optimization": true
+        },
+        "weather": {
+          "available": true,
+          "forecast": true,
+          "forecast_days": 7,
+          "historical_data": true,
+          "meteo_stations_iot": true,
+          "meteo_integration": "Metos API"
+        },
+        "scouting": {
+          "available": true,
+          "work_reports": true,
+          "time_logging": true,
+          "engine_hours": true
+        },
+        "soil_analysis": {
+          "available": true,
+          "sample_optimization": true,
+          "results_visualization": true,
+          "autonomous_drone": true,
+          "drone_details": "jedyny na swiecie dron do badan gleby real-time",
+          "patent_countries": "15+",
+          "soil_correction": true,
+          "correction_elements": ["N", "Ca", "pH"]
+        },
+        "irrigation": {
+          "available": false
+        },
+        "reports": {
+          "available": true,
+          "export_formats": ["Excel", "shapefile", "isoxml"],
+          "profitability_analysis": true,
+          "profitability_details": "break-even, marza, rok-do-roku",
+          "compliance": true,
+          "compliance_details": "dokumentacja zabiegow, rejestr srodkow ochrony",
+          "cost_tracking": true,
+          "cost_categories": ["maszyny", "uslugi", "nawozy", "ochrona roslin", "nasiona"]
+        },
+        "mobile": {
+          "ios": false,
+          "android": false
+        },
+        "ai_automation": {
+          "ai_recommendations": true,
+          "auto_fertilization": true
+        },
+        "integrations": {
+          "john_deere": false,
+          "api_partners": false,
+          "iot_sensors": true,
+          "iot_details": "Metos weather stations",
+          "erp": false,
+          "guidance_trails": true
+        },
+        "collaboration": {
+          "multi_user": true,
+          "role_permissions": true,
+          "employee_management": true,
+          "employee_details": "profile, stawki godzinowe, harmonogramy"
+        },
+        "sustainability": {
+          "carbon_credits": false,
+          "sustainability_scoring": false,
+          "carbon_farming": false
+        },
+        "machinery_management": {
+          "available": true,
+          "equipment_inventory": true,
+          "service_rates": true,
+          "machine_rate_pricing": true,
+          "amortization": true
+        }
+      },
+      "unique_features": [
+        "Jedyny na swiecie dron do badan gleby w real-time (patent 15+ krajow)",
+        "NDVI absolutny + kontrastowy",
+        "Kompleksowe zarzadzanie maszynami i pracownikami",
+        "Guidance trails z ISOxml",
+        "Forbes best Polish bootstrap startup 2025"
+      ]
+    },
+    {
+      "name": "eAgronom",
+      "url": "https://www.eagronom.com",
+      "country": "Estonia",
+      "pricing": {
+        "model": "enterprise/na zapytanie",
+        "free_tier": false
+      },
+      "features": {
+        "satellite_maps": {
+          "available": false
+        },
+        "field_management": {
+          "available": true,
+          "product_name": "Farm Management Software"
+        },
+        "crop_rotation": {
+          "available": false
+        },
+        "variable_rate_application": {
+          "available": false
+        },
+        "weather": {
+          "available": false
+        },
+        "scouting": {
+          "available": false
+        },
+        "soil_analysis": {
+          "available": false
+        },
+        "irrigation": {
+          "available": false
+        },
+        "reports": {
+          "available": false
+        },
+        "mobile": {
+          "ios": false,
+          "android": false
+        },
+        "ai_automation": {
+          "ai_recommendations": false
+        },
+        "integrations": {
+          "john_deere": false,
+          "api_partners": false,
+          "iot_sensors": false,
+          "erp": false
+        },
+        "collaboration": {
+          "multi_user": false
+        },
+        "sustainability": {
+          "carbon_credits": true,
+          "carbon_standard": "Verra VM0042",
+          "carbon_region": "CEE (Baltyki, Polska)",
+          "sustainability_scoring": true,
+          "carbon_farming": true,
+          "regenerative_agriculture": true,
+          "sustainable_loans": true
+        }
+      },
+      "products": [
+        "Carbon Program",
+        "Farm Management Software",
+        "Sustainable Farmer Loan & Lease"
+      ],
+      "scale": {
+        "hectares": "2.5M+",
+        "farmers": "3500+",
+        "countries": 13,
+        "since": 2016
+      },
+      "unique_features": [
+        "Carbon credits Verra VM0042 - jedni z pierwszych w Europie",
+        "Sustainable farmer loans & leasing",
+        "2.5M+ ha, 3500+ rolnikow w 13 krajach",
+        "Silne wsparcie finansowe i ESG"
+      ]
+    },
+    {
+      "name": "Agrivi",
+      "url": "https://www.agrivi.com",
+      "country": "Chorwacja",
+      "pricing": {
+        "model": "enterprise/na zapytanie",
+        "free_tier": false
+      },
+      "features": {
+        "satellite_maps": {
+          "available": true
+        },
+        "field_management": {
+          "available": true,
+          "multi_farm": true,
+          "growers_support": "200+"
+        },
+        "crop_rotation": {
+          "available": true
+        },
+        "variable_rate_application": {
+          "available": false
+        },
+        "weather": {
+          "available": true,
+          "forecast": true
+        },
+        "scouting": {
+          "available": true,
+          "field_notes": true,
+          "photos": true,
+          "mobile_scouting": true
+        },
+        "soil_analysis": {
+          "available": false
+        },
+        "irrigation": {
+          "available": false
+        },
+        "reports": {
+          "available": true,
+          "profitability_analysis": true,
+          "compliance": true,
+          "compliance_details": "CSRD, Green Claims Directive",
+          "cost_tracking": true
+        },
+        "mobile": {
+          "ios": true,
+          "android": true,
+          "offline": false
+        },
+        "ai_automation": {
+          "ai_recommendations": true,
+          "ml_agents": true,
+          "yield_estimation": true
+        },
+        "integrations": {
+          "john_deere": false,
+          "api_partners": false,
+          "iot_sensors": true,
+          "product_name": "AGRIVI IoT",
+          "erp": true
+        },
+        "collaboration": {
+          "multi_user": true,
+          "multi_grower": true,
+          "employee_management": true
+        },
+        "sustainability": {
+          "carbon_credits": false,
+          "sustainability_scoring": true,
+          "csrd_compliance": true
+        }
+      },
+      "products": [
+        "AGRIVI 360 (farm management)",
+        "AGRIVI IoT",
+        "AGRIVI Food (supply chain traceability)",
+        "AGRIVI Engage (input management)"
+      ],
+      "unique_features": [
+        "Food supply chain traceability (AGRIVI Food)",
+        "CSRD i Green Claims Directive compliance",
+        "Input management (AGRIVI Engage)",
+        "Wsparcie 200+ growerow w jednej platformie"
+      ]
+    },
+    {
+      "name": "Agrinavia",
+      "url": "https://www.agrinavia.com",
+      "country": "Dania",
+      "pricing": {
+        "model": "subscription/na zapytanie",
+        "free_tier": false
+      },
+      "features": {
+        "satellite_maps": {
+          "available": false
+        },
+        "field_management": {
+          "available": true,
+          "product_name": "Agrinavia FIELD"
+        },
+        "crop_rotation": {
+          "available": true
+        },
+        "variable_rate_application": {
+          "available": true,
+          "isoxml_support": true,
+          "shape_support": true
+        },
+        "weather": {
+          "available": false
+        },
+        "scouting": {
+          "available": true,
+          "product_name": "Agrinavia MOBILE",
+          "version": "2.0 (March 2025)",
+          "field_registration": true
+        },
+        "soil_analysis": {
+          "available": false
+        },
+        "irrigation": {
+          "available": false
+        },
+        "reports": {
+          "available": true,
+          "job_sheets": true,
+          "export_formats": ["ISOxml", "Shape"]
+        },
+        "mobile": {
+          "ios": true,
+          "android": true,
+          "offline": false,
+          "product_name": "Agrinavia MOBILE 2.0"
+        },
+        "ai_automation": {
+          "ai_recommendations": false
+        },
+        "integrations": {
+          "john_deere": true,
+          "john_deere_details": "Operations Center - direct file transfer",
+          "api_partners": false,
+          "iot_sensors": false,
+          "erp": false,
+          "file_conversion": "isoxml2shape.com (free tool)"
+        },
+        "collaboration": {
+          "multi_user": false
+        },
+        "sustainability": {
+          "carbon_credits": false,
+          "sustainability_scoring": false,
+          "carbon_farming": false
+        }
+      },
+      "products": [
+        "Agrinavia FIELD (PC)",
+        "Agrinavia MAP",
+        "Agrinavia MOBILE 2.0"
+      ],
+      "geographic_focus": "Dania, Szwecja, Polska, region Morza Baltyckiego",
+      "unique_features": [
+        "Specjalizacja w Skandynawii i regionie Baltyku",
+        "Agrinavia MAP - mapowanie drenazu",
+        "Silna integracja John Deere Operations Center",
+        "Darmowy konwerter isoxml2shape.com",
+        "Digitalizacja starych map papierowych"
+      ]
+    },
+    {
+      "name": "CropX",
+      "url": "https://www.cropx.com",
+      "country": "Izrael/Global",
+      "pricing": {
+        "model": "hardware + subscription",
+        "free_tier": false
+      },
+      "features": {
+        "satellite_maps": {
+          "available": true,
+          "ai_analysis": true,
+          "cloud_detection": true
+        },
+        "field_management": {
+          "available": true,
+          "seasonal_planning": true,
+          "machine_data_integration": true
+        },
+        "crop_rotation": {
+          "available": true
+        },
+        "variable_rate_application": {
+          "available": false
+        },
+        "weather": {
+          "available": true,
+          "own_stations": true,
+          "product_line": "WS",
+          "rain_gauges": true,
+          "product_line_rg": "RG"
+        },
+        "scouting": {
+          "available": true,
+          "task_management": true,
+          "work_scheduling": true
+        },
+        "soil_analysis": {
+          "available": true,
+          "soil_sensors": true,
+          "sensor_line": "SV",
+          "measurements": ["wilgotnosc", "temperatura", "EC", "zasolenie"],
+          "multi_depth": true,
+          "nitrate_sensor": "w rozwoju 2025/26",
+          "auto_calibration": true
+        },
+        "irrigation": {
+          "available": true,
+          "water_monitoring": true,
+          "irrigation_scheduling": true,
+          "et_sensors": true,
+          "et_line": "ET",
+          "effluent_management": true,
+          "pump_monitoring": true
+        },
+        "reports": {
+          "available": true,
+          "seasonal_reports": true,
+          "compliance": true,
+          "cost_tracking": true,
+          "cost_tracking_market": "EU",
+          "inventory_management": true
+        },
+        "mobile": {
+          "ios": true,
+          "android": true,
+          "offline": false
+        },
+        "ai_automation": {
+          "ai_recommendations": true,
+          "crop_growth_models": true,
+          "gdd_phenology": true,
+          "disease_risk_models": true,
+          "leaching_detection": true,
+          "auto_calibration_models": true
+        },
+        "integrations": {
+          "john_deere": true,
+          "api_partners": true,
+          "iot_sensors": true,
+          "iot_details": "wlasne sensory + third-party",
+          "erp": false,
+          "farm_machinery": true,
+          "telemetry_devices": true,
+          "td_line": "TD"
+        },
+        "collaboration": {
+          "multi_user": true,
+          "data_sharing_partners": true,
+          "employee_management": true
+        },
+        "sustainability": {
+          "carbon_credits": false,
+          "sustainability_scoring": false,
+          "carbon_farming": false
+        }
+      },
+      "hardware_products": [
+        "SV - Soil Sensors (wilgotnosc, temp, EC, zasolenie)",
+        "ET - Evapotranspiration Sensors",
+        "WS - Weather Stations",
+        "RG - Rain Gauges",
+        "TD - Telemetry Devices (cellular gateways)"
+      ],
+      "scale": {
+        "users": "20000+",
+        "countries": "70+",
+        "crop_types": "100+"
+      },
+      "support": {
+        "availability": "24/7",
+        "time_zones": 4,
+        "training": true,
+        "webinars": true,
+        "multi_language": true
+      },
+      "unique_features": [
+        "Hardware IoT (wlasne sensory glebowe, ET, stacje meteo, deszczomierze)",
+        "Najbardziej zaawansowany monitoring gleby (wilgotnosc, temp, EC, zasolenie na wielu glebokosc.)",
+        "70+ krajow, 100+ typow upraw, 20000+ uzytkownikow",
+        "Modele chorobowe i fenologiczne z AI",
+        "24/7 global support w 4 strefach czasowych",
+        "Sensor azotanow in-field w rozwoju"
+      ]
+    }
+  ]
+}

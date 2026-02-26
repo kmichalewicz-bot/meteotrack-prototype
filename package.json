@@ -1,0 +1,39 @@
+{
+  "name": "meteotrack-platform",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "packages/shared-kernel",
+    "packages/api-gateway",
+    "packages/contexts/*",
+    "packages/web"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean",
+    "dev:web": "turbo run dev --filter=@meteotrack/web",
+    "build:web": "turbo run build --filter=@meteotrack/web",
+    "build:api": "turbo run build --filter=@meteotrack/api-gateway",
+    "deploy": "firebase deploy",
+    "deploy:functions": "bash scripts/prepare-api-gateway.sh && firebase deploy --only functions:api-gateway",
+    "deploy:hosting": "npm run build:web && firebase deploy --only hosting",
+    "emulators": "firebase emulators:start"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "npm@10.0.0",
+  "dependencies": {
+    "@next/swc-win32-x64-msvc": "^16.1.6",
+    "ngeohash": "^0.6.3",
+    "xlsx": "^0.18.5"
+  }
+}

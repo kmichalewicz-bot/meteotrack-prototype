@@ -1,0 +1,67 @@
+{
+  "functions": [
+    {
+      "source": "packages/api-gateway",
+      "codebase": "api-gateway",
+      "runtime": "nodejs20",
+      "region": "europe-west1",
+      "predeploy": [
+        "bash scripts/prepare-api-gateway.sh"
+      ]
+    }
+  ],
+  "hosting": {
+    "public": "packages/web/out",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "/api/auth/callback",
+        "function": "authCallback"
+      },
+      {
+        "source": "/api/auth/logout",
+        "function": "authLogout"
+      },
+      { "source": "/admin/users/staff", "destination": "/admin/users/staff.html" },
+      { "source": "/admin/users/sync", "destination": "/admin/users/sync.html" },
+      { "source": "/admin/users/retention", "destination": "/admin/users/retention.html" },
+      { "source": "/admin/users/*", "destination": "/admin/users/placeholder.html" },
+      { "source": "/crm/companies/*", "destination": "/crm/companies/placeholder.html" },
+      { "source": "/crm/contacts/*", "destination": "/crm/contacts/placeholder.html" },
+      { "source": "/crm/deals/*", "destination": "/crm/deals/placeholder.html" },
+      { "source": "/crm/quotes/*/preview", "destination": "/crm/quotes/placeholder/preview.html" },
+      { "source": "/crm/quotes/*", "destination": "/crm/quotes/placeholder.html" },
+      { "source": "/crm/leads/*", "destination": "/crm/leads/placeholder.html" },
+      { "source": "/communication/calls/*", "destination": "/communication/calls/placeholder.html" },
+      { "source": "/communication/*", "destination": "/communication/placeholder.html" },
+      { "source": "/fields/*/edit", "destination": "/fields/placeholder/edit.html" },
+      { "source": "/fields/*", "destination": "/fields/placeholder.html" },
+      { "source": "/plans/poznan/*", "destination": "/plans/poznan/placeholder.html" }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "functions": {
+      "port": 5001
+    },
+    "hosting": {
+      "port": 5002
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    },
+    "singleProjectMode": true
+  }
+}

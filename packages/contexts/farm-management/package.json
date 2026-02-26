@@ -1,0 +1,33 @@
+{
+  "name": "@meteotrack/ctx-farm-management",
+  "version": "0.1.0",
+  "private": true,
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf lib",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@meteotrack/shared": "*",
+    "@meteotrack/shared-kernel": "*",
+    "@workos-inc/node": "^7.36.0",
+    "fast-xml-parser": "^4.5.3",
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^5.0.0",
+    "ngeohash": "^0.6.3",
+    "proj4": "^2.20.2",
+    "reflect-metadata": "^0.2.2",
+    "tsyringe": "^4.10.0",
+    "xlsx": "^0.18.5",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/ngeohash": "^0.6.8",
+    "@types/proj4": "^2.5.6",
+    "firebase-functions-test": "^3.4.1",
+    "vitest": "^4.0.18"
+  }
+}

@@ -1,0 +1,8 @@
+import type { CopilotMessage } from './types';
+
+export const mockCopilotMessages: CopilotMessage[] = [
+  { id: 'msg-1', role: 'user', content: 'Jakie nawozy powinienem zastosowac na Polu Dolnym w tym sezonie?', timestamp: '2026-02-03T10:15:00' },
+  { id: 'msg-2', role: 'assistant', content: 'Na podstawie analizy gleby Pola Dolnego (pH 5.2, niski P, srednie K, CEC 8.5), rekomenduje nastepujacy plan:\n\n1. **Wapnowanie** - priorytet! 2.5 t CaO/ha w lutym (okno: 15-28.02). Koszt: ~375 PLN/ha\n2. **Nawozenie fosforowe** - Superfosfat potrojny 150 kg/ha. Uzupelnienie niskiego fosforu\n3. **Nawozenie azotowe** - Mocznik 46%, 260 kg/ha w dwoch dawkach (marzec + kwiecien)\n\nSzacowany koszt calkowity: 1,106 PLN/ha (28 ha = 30,968 PLN)\nSzacowany zwrot z inwestycji: +28% vs bez optymalizacji', timestamp: '2026-02-03T10:15:05' },
+  { id: 'msg-3', role: 'user', content: 'Czy moge zaoszczedzic na wapnie? To duzy koszt.', timestamp: '2026-02-03T10:16:30' },
+  { id: 'msg-4', role: 'assistant', content: 'Rozumiem - wapnowanie to inwestycja, ale pominiecie go to ryzyko:\n\n- Przy pH 5.2 kukurydza traci **15-20% potencjalu plonu** (slaba dostepnosc P i Mg)\n- Bez wapna nawozenie fosforowe bedzie mniej efektywne (fosfor wiaze sie w kwasnej glebie)\n\n**Alternatywy oszczednosciowe:**\n1. Wapno pyliste zamiast granulowanego - ~280 PLN/ha (oszczednosc 25%)\n2. Wapnowanie co 2 lata z dawka 5 t/ha (jednorazowo wiecej, ale rzadziej)\n3. Kredyt nawozowy w wiosennym programie Meteotrack Marketplace - 0% do zbioru\n\nMoja rekomendacja: nie pomijaj wapnowania. ROI na wapnie to najlepszy zwrot w Twoim gospodarstwie.', timestamp: '2026-02-03T10:16:35' },
+];

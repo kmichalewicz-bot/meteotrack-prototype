@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection - user can read own doc, admin can read all
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false; // Only server-side writes via Cloud Functions
+
+      // Devices subcollection
+      match /devices/{deviceId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+
+      // Sessions subcollection
+      match /sessions/{sessionId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+    }
+
+    // Organizations
+    match /organizations/{orgId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // Audit logs - only server writes, superadmin reads
+    match /audit_logs/{logId} {
+      allow read: if request.auth != null &&
+        request.auth.token.user_type == 'staff' &&
+        request.auth.token.staff_role == 'admin';
+      allow write: if false;
+    }
+
+    // Config - forms (public read for active, superadmin write)
+    match /config/forms/{formId} {
+      allow read: if true; // Public - forms config needed before auth
+      allow write: if false; // Only via API (superadmin check server-side)
+
+      // Versions subcollection
+      match /versions/{version} {
+        allow read: if request.auth != null &&
+          request.auth.token.user_type == 'staff' &&
+          request.auth.token.staff_role == 'admin';
+        allow write: if false;
+      }
+    }
+
+    // Config - i18n (public read, superadmin write)
+    match /config/i18n/{locale} {
+      allow read: if true; // Public - translations needed before auth
+      allow write: if false;
+    }
+
+    // =========================================================================
+    // Farm Management Context
+    // =========================================================================
+    // All farm-management data lives under accounts/{accountId}/...
+    // Cloud Functions handle writes; clients get read-only access to own data.
+    // Team members (invited workers/managers) have the account in their
+    // team_accounts custom claim and may also read.
+
+    function isAccountOwnerOrTeamMember(accountId) {
+      return request.auth != null && (
+        request.auth.uid == accountId ||
+        (request.auth.token.team_accounts != null && accountId in request.auth.token.team_accounts)
+      );
+    }
+
+    match /accounts/{accountId} {
+
+      // Farms
+      match /farms/{farmId} {
+        allow read: if isAccountOwnerOrTeamMember(accountId);
+        allow write: if false;
+      }
+
+      // Fields (account-level, not nested under farms, because fields move)
+      match /fields/{fieldId} {
+        allow read: if isAccountOwnerOrTeamMember(accountId);
+        allow write: if false;
+
+        match /boundary_revisions/{revisionId} {
+          allow read: if isAccountOwnerOrTeamMember(accountId);
+          allow write: if false;
+        }
+
+        match /crop_rotations/{entryId} {
+          allow read: if isAccountOwnerOrTeamMember(accountId);
+          allow write: if false;
+        }
+
+        match /management_zones/{zoneId} {
+          allow read: if isAccountOwnerOrTeamMember(accountId);
+          allow write: if false;
+        }
+      }
+
+      // Field ↔ Farm assignment history (per season)
+      match /field_assignments/{assignmentId} {
+        allow read: if isAccountOwnerOrTeamMember(accountId);
+        allow write: if false;
+      }
+
+      // Cadastral parcels (ULDK cache)
+      match /cadastral_parcels/{parcelId} {
+        allow read: if isAccountOwnerOrTeamMember(accountId);
+        allow write: if false;
+      }
+
+      // Season plans (nested under farms)
+      match /farms/{farmId}/season_plans/{planId} {
+        allow read: if isAccountOwnerOrTeamMember(accountId);
+        allow write: if false;
+      }
+    }
+
+    // Config - crop catalog (authenticated read, admin write via Cloud Functions)
+    match /config/crop_catalog/crop_types/{cropTypeId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only via API (admin check server-side)
+    }
+
+    // =========================================================================
+    // CRM Context
+    // =========================================================================
+    // CRM data lives under crm/data/... namespace.
+    // Only staff users with @getmeteotrack.com email can read.
+    // All writes are server-side only via Cloud Functions.
+
+    match /crm/data/{collection}/{docId} {
+      allow read: if request.auth != null
+        && request.auth.token.user_type == 'staff'
+        && request.auth.token.email.matches('.*@getmeteotrack[.]com$');
+      allow write: if false;
+    }
+
+    // CRM config (quote numbering counter, etc.)
+    match /crm/config {
+      allow read: if request.auth != null
+        && request.auth.token.user_type == 'staff'
+        && request.auth.token.email.matches('.*@getmeteotrack[.]com$');
+      allow write: if false;
+    }
+
+    // =========================================================================
+    // Admin Context
+    // =========================================================================
+
+    // WorkOS ↔ Firebase sync status — admin read, server write
+    match /user_sync_status/{uid} {
+      allow read: if request.auth != null &&
+        request.auth.token.user_type == 'staff' &&
+        request.auth.token.staff_role == 'admin';
+      allow write: if false;
+    }
+
+    // Admin reports (retention scans, sync reports) — admin read, server write
+    match /admin_reports/{reportId} {
+      allow read: if request.auth != null &&
+        request.auth.token.user_type == 'staff' &&
+        request.auth.token.staff_role == 'admin';
+      allow write: if false;
+    }
+
+    // Domain events – server-side only, no client access
+    match /domain_events/{eventId} {
+      allow read, write: if false;
+    }
+
+    // Deny all other access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

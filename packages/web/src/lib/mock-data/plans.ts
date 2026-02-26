@@ -1,0 +1,7 @@
+import type { FertilizationPlan } from './types';
+
+export const mockPlans: FertilizationPlan[] = [
+  { id: 'plan-001', field_id: 'f1', field_name: 'Pole Zachodnie', status: 'active', strategy: 'yield_max', crop: 'Pszenica ozima', products: [{ name: 'Saletrzak 34%', dose_kg_ha: 350, cost_pln_ha: 567 }, { name: 'Polifoska 6-20-30', dose_kg_ha: 200, cost_pln_ha: 460 }, { name: 'Siarczan magnezu', dose_kg_ha: 80, cost_pln_ha: 96 }], total_cost_pln: 47166, total_cost_per_ha: 1123, estimated_roi_pct: 34, application_window: { start: '2026-03-01', end: '2026-03-20' } },
+  { id: 'plan-002', field_id: 'f3', field_name: 'Pole Dolne', status: 'draft', strategy: 'cost_efficiency', crop: 'Kukurydza', products: [{ name: 'Wapno nawozowe CaO', dose_kg_ha: 2500, cost_pln_ha: 375 }, { name: 'Mocznik 46%', dose_kg_ha: 260, cost_pln_ha: 416 }, { name: 'Superfosfat potrojny', dose_kg_ha: 150, cost_pln_ha: 315 }], total_cost_pln: 30968, total_cost_per_ha: 1106, estimated_roi_pct: 28, application_window: { start: '2026-02-15', end: '2026-03-15' } },
+  { id: 'plan-003', field_id: 'f2', field_name: 'Pole za Lasem', status: 'completed', strategy: 'yield_max', crop: 'Rzepak ozimy', products: [{ name: 'RSM 32%', dose_kg_ha: 300, cost_pln_ha: 408 }, { name: 'Siarka mikrogranulat', dose_kg_ha: 25, cost_pln_ha: 62 }], total_cost_pln: 16450, total_cost_per_ha: 470, estimated_roi_pct: 42, application_window: { start: '2025-09-01', end: '2025-09-20' } },
+];

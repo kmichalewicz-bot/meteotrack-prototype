@@ -1,0 +1,15 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./lib",
+    "rootDir": "./src",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["ES2022"],
+    "target": "ES2022"
+  },
+  "include": ["src/**/*"],
+  "references": [
+    { "path": "../../shared-kernel" }
+  ]
+}

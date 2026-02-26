@@ -1,0 +1,120 @@
+name: Docs Specification Check
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'packages/contexts/**'
+      - 'packages/shared-kernel/**'
+
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    name: Verify specs are up to date
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check required spec files exist
+        run: |
+          echo "📋 Checking specification files..."
+
+          MISSING=0
+          for spec in docs/spec-team-share/*.md; do
+            echo "✅ Found: $spec ($(wc -l < "$spec") lines)"
+          done
+
+          # These two are mandatory - without them nothing makes sense
+          for required in "docs/spec-team-share/00-master-spec.md" "docs/spec-team-share/07-ddd-architecture.md"; do
+            if [ ! -f "$required" ]; then
+              echo "❌ Missing: $required"
+              MISSING=1
+            fi
+          done
+
+          if [ $MISSING -eq 1 ]; then
+            echo "::error::Required specification files are missing!"
+            exit 1
+          fi
+
+      - name: Check if code changes need spec updates
+        run: |
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          SPEC_DIR="docs/spec-team-share"
+          MASTER_SPEC="$SPEC_DIR/00-master-spec.md"
+
+          # Auto-discover all contexts from the filesystem
+          CONTEXTS=$(find packages/contexts -mindepth 1 -maxdepth 1 -type d -exec basename {} \;)
+
+          WARNINGS=0
+          echo ""
+          echo "📊 Context → Spec check (auto-discovered):"
+          echo ""
+
+          for CONTEXT_NAME in $CONTEXTS; do
+            CODE_CHANGED=$(echo "$CHANGED" | grep -c "packages/contexts/$CONTEXT_NAME/" || true)
+
+            if [ "$CODE_CHANGED" -eq 0 ]; then
+              continue
+            fi
+
+            # Try to find a dedicated spec file matching this context name
+            # Matches patterns like: 06-crm.md, 03-iam-auth-identity.md, 05-farm-management-fields.md
+            DEDICATED_SPEC=$(find "$SPEC_DIR" -name "*.md" ! -name "00-master-spec.md" \
+              | xargs grep -li "Bounded Context.*$CONTEXT_NAME\|packages/contexts/$CONTEXT_NAME" 2>/dev/null \
+              | head -1)
+
+            # Fallback: try matching by filename keywords
+            if [ -z "$DEDICATED_SPEC" ]; then
+              # Replace hyphens with wildcards for flexible matching
+              PATTERN=$(echo "$CONTEXT_NAME" | sed 's/-/.*/g')
+              DEDICATED_SPEC=$(find "$SPEC_DIR" -name "*.md" ! -name "00-master-spec.md" \
+                | grep -i "$PATTERN" 2>/dev/null \
+                | head -1)
+            fi
+
+            # Use dedicated spec if found, otherwise fall back to master-spec
+            TARGET_SPEC="${DEDICATED_SPEC:-$MASTER_SPEC}"
+            SPEC_CHANGED=$(echo "$CHANGED" | grep -c "$TARGET_SPEC" || true)
+
+            if [ "$SPEC_CHANGED" -gt 0 ]; then
+              echo "   ✅ $CONTEXT_NAME: $CODE_CHANGED code files changed, spec updated ($(basename "$TARGET_SPEC"))"
+            else
+              echo "   ⚠️  $CONTEXT_NAME: $CODE_CHANGED code files changed, spec NOT updated ($(basename "$TARGET_SPEC"))"
+              echo "::warning::Context '$CONTEXT_NAME' code changed ($CODE_CHANGED files) but $(basename "$TARGET_SPEC") was not updated. Consider updating the spec."
+              WARNINGS=$((WARNINGS + 1))
+            fi
+          done
+
+          # Check shared-kernel -> DDD architecture spec
+          SHARED_KERNEL_CHANGED=$(echo "$CHANGED" | grep -c "packages/shared-kernel/" || true)
+          DDD_SPEC_CHANGED=$(echo "$CHANGED" | grep -c "$SPEC_DIR/07-ddd-architecture.md" || true)
+
+          if [ "$SHARED_KERNEL_CHANGED" -gt 0 ]; then
+            if [ "$DDD_SPEC_CHANGED" -gt 0 ]; then
+              echo "   ✅ shared-kernel: $SHARED_KERNEL_CHANGED files changed, DDD spec updated"
+            else
+              echo "   ⚠️  shared-kernel: $SHARED_KERNEL_CHANGED files changed, DDD spec NOT updated"
+              echo "::warning::shared-kernel changed but 07-ddd-architecture.md was not updated."
+              WARNINGS=$((WARNINGS + 1))
+            fi
+          fi
+
+          echo ""
+          if [ "$WARNINGS" -eq 0 ]; then
+            echo "✅ All specs in sync with code changes."
+          else
+            echo "⚠️  $WARNINGS context(s) have code changes without spec updates."
+          fi
+
+      - name: List all spec files
+        run: |
+          echo "📁 Current specification files:"
+          echo ""
+          echo "=== spec-team-share ==="
+          ls -lh docs/spec-team-share/ 2>/dev/null || echo "  (empty)"
+          echo ""
+          echo "=== kalkulatory ==="
+          ls -lh docs/kalkulatory/ 2>/dev/null || echo "  (empty)"

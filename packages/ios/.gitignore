@@ -1,0 +1,28 @@
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# SPM
+.build/
+.swiftpm/
+Package.resolved
+
+# CocoaPods (if used)
+Pods/
+
+# Firebase - KEEP GoogleService-Info.plist tracked for CI
+# but don't track sensitive env-specific overrides
+*.xcconfig
+
+# OS
+.DS_Store
+*.swp
+*~

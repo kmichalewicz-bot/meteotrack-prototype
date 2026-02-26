@@ -1,0 +1,138 @@
+{
+  "name": "Meteotrack: Cold Outreach Sequence",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "crm-lead-created",
+        "responseMode": "onReceived",
+        "responseData": "allEntries"
+      },
+      "name": "Webhook: Lead Created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.payload.doNotCall }}",
+              "value2": false
+            }
+          ]
+        }
+      },
+      "name": "Check doNotCall",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "hours",
+        "resume": "timeInterval"
+      },
+      "name": "Wait: Quiet Hours",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://europe-west1-meteotrack-master.cloudfunctions.net/commSendMessage",
+        "method": "POST",
+        "body": {
+          "channel": "whatsapp",
+          "to": "={{ $json.payload.phone }}",
+          "body": "Dzien dobry {{ $json.payload.contactName }}! Meteotrack - precyzyjne rolnictwo. Czy mozemy porozmawiać o Pana/Pani gospodarstwie?"
+        }
+      },
+      "name": "WhatsApp Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "amount": 24,
+        "unit": "hours",
+        "resume": "timeInterval"
+      },
+      "name": "Wait 24h",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [1050, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.responded }}",
+              "value2": false
+            }
+          ]
+        }
+      },
+      "name": "Check Response",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1250, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://europe-west1-meteotrack-master.cloudfunctions.net/commInitiateCall",
+        "method": "POST",
+        "body": {
+          "contactId": "={{ $json.payload.contactId }}",
+          "contactName": "={{ $json.payload.contactName }}",
+          "contactPhone": "={{ $json.payload.phone }}"
+        }
+      },
+      "name": "Voice Call AI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1450, 250]
+    },
+    {
+      "parameters": {
+        "amount": 48,
+        "unit": "hours",
+        "resume": "timeInterval"
+      },
+      "name": "Wait 48h",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [1650, 250]
+    },
+    {
+      "parameters": {
+        "url": "https://europe-west1-meteotrack-master.cloudfunctions.net/commSendMessage",
+        "method": "POST",
+        "body": {
+          "channel": "sms",
+          "to": "={{ $json.payload.phone }}",
+          "body": "Meteotrack: Ostatnia szansa na bezplatna konsultacje! Zadzwon: +48 XXX XXX XXX"
+        }
+      },
+      "name": "SMS Fallback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1850, 250]
+    }
+  ],
+  "connections": {
+    "Webhook: Lead Created": { "main": [[{ "node": "Check doNotCall", "type": "main", "index": 0 }]] },
+    "Check doNotCall": { "main": [[{ "node": "Wait: Quiet Hours", "type": "main", "index": 0 }]] },
+    "Wait: Quiet Hours": { "main": [[{ "node": "WhatsApp Message", "type": "main", "index": 0 }]] },
+    "WhatsApp Message": { "main": [[{ "node": "Wait 24h", "type": "main", "index": 0 }]] },
+    "Wait 24h": { "main": [[{ "node": "Check Response", "type": "main", "index": 0 }]] },
+    "Check Response": { "main": [[{ "node": "Voice Call AI", "type": "main", "index": 0 }]] },
+    "Voice Call AI": { "main": [[{ "node": "Wait 48h", "type": "main", "index": 0 }]] },
+    "Wait 48h": { "main": [[{ "node": "SMS Fallback", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "timezone": "Europe/Warsaw" }
+}

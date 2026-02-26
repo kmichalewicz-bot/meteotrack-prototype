@@ -1,0 +1,26 @@
+#!/bin/bash
+# Pre-commit hook: auto-stage modified docs/spec-team-share/ files
+#
+# If you're committing code changes AND also modified specs locally,
+# this hook ensures the spec changes are included in your commit.
+#
+# Setup (run once after clone):
+#   git config core.hooksPath .githooks
+
+DOCS_DIR="docs/spec-team-share"
+DOCS_EXTRA="docs/kalkulatory docs/Meteotrack-CRM-Specification-v2.0.md"
+
+# Check if any docs files are modified but not staged
+UNSTAGED_DOCS=$(git diff --name-only -- "$DOCS_DIR" $DOCS_EXTRA 2>/dev/null)
+
+if [ -n "$UNSTAGED_DOCS" ]; then
+  echo ""
+  echo "📋 Auto-staging modified specification files:"
+  echo "$UNSTAGED_DOCS" | while read -r file; do
+    echo "   + $file"
+    git add "$file"
+  done
+  echo ""
+  echo "   Tip: specs are auto-staged to keep them in sync with code changes."
+  echo ""
+fi

@@ -1,0 +1,26 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'europe-west1-docker.pkg.dev/meteotrack-master/services/n8n:$SHORT_SHA'
+      - '.'
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'europe-west1-docker.pkg.dev/meteotrack-master/services/n8n:$SHORT_SHA'
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    args:
+      - 'gcloud'
+      - 'run'
+      - 'deploy'
+      - 'meteotrack-n8n'
+      - '--image=europe-west1-docker.pkg.dev/meteotrack-master/services/n8n:$SHORT_SHA'
+      - '--region=europe-west1'
+      - '--platform=managed'
+      - '--add-cloudsql-instances=meteotrack-master:europe-west1:meteotrack-n8n'
+      - '--min-instances=1'
+      - '--max-instances=3'
+      - '--memory=1Gi'
+      - '--set-secrets=DB_POSTGRESDB_CONNECTION_URL=N8N_DB_URL:latest,N8N_ENCRYPTION_KEY=N8N_ENCRYPTION_KEY:latest'
+      - '--set-env-vars=N8N_PORT=8080,GENERIC_TIMEZONE=Europe/Warsaw,N8N_DEFAULT_LOCALE=pl'

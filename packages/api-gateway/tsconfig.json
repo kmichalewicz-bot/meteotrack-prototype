@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./lib",
+    "rootDir": "./src",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["ES2022"],
+    "target": "ES2022"
+  },
+  "include": ["src/**/*"],
+  "references": [
+    { "path": "../contexts/iam" },
+    { "path": "../contexts/config" },
+    { "path": "../contexts/farm-management" },
+    { "path": "../contexts/crm" }
+  ]
+}

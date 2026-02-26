@@ -1,0 +1,33 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'europe-west1-docker.pkg.dev/meteotrack-master/services/voice-pipeline:$SHORT_SHA'
+      - '.'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'europe-west1-docker.pkg.dev/meteotrack-master/services/voice-pipeline:$SHORT_SHA'
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    args:
+      - 'gcloud'
+      - 'run'
+      - 'deploy'
+      - 'voice-pipeline'
+      - '--image=europe-west1-docker.pkg.dev/meteotrack-master/services/voice-pipeline:$SHORT_SHA'
+      - '--region=europe-west1'
+      - '--platform=managed'
+      - '--allow-unauthenticated'
+      - '--session-affinity'
+      - '--timeout=3600'
+      - '--min-instances=1'
+      - '--max-instances=5'
+      - '--memory=512Mi'
+      - '--set-secrets=DEEPGRAM_API_KEY=DEEPGRAM_API_KEY:latest,ELEVENLABS_API_KEY=ELEVENLABS_API_KEY:latest,ANTHROPIC_API_KEY=ANTHROPIC_API_KEY:latest'
+      - '--set-env-vars=NODE_ENV=production,GCP_PROJECT=meteotrack-master'
+
+images:
+  - 'europe-west1-docker.pkg.dev/meteotrack-master/services/voice-pipeline:$SHORT_SHA'
