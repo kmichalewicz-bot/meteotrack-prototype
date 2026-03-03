@@ -20,6 +20,14 @@ export interface LocalPoznanPlan {
   limingRequirement: unknown | null;
   sampleCount: number;
   createdAt: string;
+  /** Raw sample inputs for session restore */
+  rawSamples?: Array<{ id: string; P: string; K: string; Mg: string; pH: string; soilCategory: string }>;
+  /** Yield corrections for session restore */
+  rawYieldCorrections?: { P: string; K: string; Mg: string };
+  /** Mineral fertilizer inputs for session restore */
+  rawMinerals?: Array<{ name: string; dose: string; N: string; P2O5: string; K2O: string; MgO: string }>;
+  /** Farm ID for session restore */
+  farmId?: string;
 }
 
 function readPlans(): LocalPoznanPlan[] {

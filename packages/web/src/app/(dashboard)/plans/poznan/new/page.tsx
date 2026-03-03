@@ -1,11 +1,13 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Card } from '@/components/ui/card';
 import { useMockData } from '@/lib/mock-data-context';
 import { calculateFullPlan } from '@meteotrack/ctx-precision-ag/src/domain/services/PoznanCalculationEngine';
 import type { CalculationParams } from '@meteotrack/ctx-precision-ag/src/domain/services/PoznanCalculationEngine';
 import { useLocalPoznanPlans } from '@/lib/use-local-poznan-plans';
+import { useCalculatorSession } from '@/lib/use-calculator-session';
 import { DoseSummaryCard } from '@/components/fertilization/DoseSummaryCard';
 import { LimingCard } from '@/components/fertilization/LimingCard';
 import { SampleResultsTable } from '@/components/fertilization/SampleResultsTable';
@@ -77,11 +79,15 @@ const emptyMineral = (): MineralRow => ({ name: '', dose: '', N: '0', P2O5: '0',
 
 export default function NewPoznanPlanPage() {
   const { farms, allFields } = useMockData();
-  const { savePlan } = useLocalPoznanPlans();
+  const { savePlan, getPlan } = useLocalPoznanPlans();
+  const { session, loaded: sessionLoaded, save: saveSession, clear: clearSession } = useCalculatorSession();
+  const searchParams = useSearchParams();
+  const editPlanId = searchParams.get('edit');
   const [step, setStep] = useState<Step>('assumptions');
   const [crops] = useState<CropOption[]>(FALLBACK_CROPS);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sessionRestored, setSessionRestored] = useState(false);
 
   // Step 1
   const [crop, setCrop] = useState(FALLBACK_CROPS[0].id);
@@ -103,6 +109,78 @@ export default function NewPoznanPlanPage() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [results, setResults] = useState<any>(null);
 
+  // --- Restore from saved plan (edit mode) ---
+  useEffect(() => {
+    if (!editPlanId) return;
+    const plan = getPlan(editPlanId);
+    if (!plan) return;
+    setCrop(plan.crop);
+    setPlannedYield(String(plan.plannedYield));
+    setLabMethod(plan.labMethod);
+    setSoilCategory(plan.soilCategory);
+    setSelectedFieldId(plan.fieldId);
+    if (plan.farmId) setSelectedFarmId(plan.farmId);
+    setSeason(plan.season);
+    if (plan.rawSamples?.length) setSamples(plan.rawSamples);
+    if (plan.rawYieldCorrections) setYieldCorrections(plan.rawYieldCorrections);
+    if (plan.rawMinerals?.length) setMinerals(plan.rawMinerals);
+    setSessionRestored(true);
+    // Save as session so work-in-progress is preserved
+    saveSession({
+      editPlanId,
+      step: 'assumptions',
+      crop: plan.crop,
+      plannedYield: String(plan.plannedYield),
+      labMethod: plan.labMethod,
+      soilCategory: plan.soilCategory,
+      selectedFarmId: plan.farmId ?? '',
+      selectedFieldId: plan.fieldId,
+      season: plan.season,
+      samples: plan.rawSamples,
+      yieldCorrections: plan.rawYieldCorrections,
+      minerals: plan.rawMinerals,
+    });
+  }, [editPlanId, getPlan, saveSession]);
+
+  // --- Restore from session (auto-saved draft) ---
+  useEffect(() => {
+    if (!sessionLoaded || editPlanId || sessionRestored) return;
+    if (!session || session.step === 'results') return;
+    setCrop(session.crop || FALLBACK_CROPS[0].id);
+    setPlannedYield(session.plannedYield || '');
+    setLabMethod(session.labMethod || 'egner');
+    setSoilCategory(session.soilCategory || 'srednia');
+    if (session.selectedFarmId) setSelectedFarmId(session.selectedFarmId);
+    if (session.selectedFieldId) setSelectedFieldId(session.selectedFieldId);
+    setSeason(session.season || '2025/26');
+    if (session.samples?.length > 0) setSamples(session.samples);
+    if (session.yieldCorrections) setYieldCorrections(session.yieldCorrections);
+    if (session.minerals?.length > 0) setMinerals(session.minerals);
+    setStep(session.step);
+    setSessionRestored(true);
+  }, [sessionLoaded, session, editPlanId, sessionRestored]);
+
+  // --- Auto-save session on form changes ---
+  useEffect(() => {
+    if (!sessionRestored && !sessionLoaded) return;
+    // Don't save if still on results (session complete)
+    if (step === 'results') return;
+    saveSession({
+      step,
+      crop,
+      plannedYield,
+      labMethod,
+      soilCategory,
+      selectedFarmId,
+      selectedFieldId,
+      season,
+      samples,
+      yieldCorrections,
+      minerals,
+      editPlanId: editPlanId ?? undefined,
+    });
+  }, [step, crop, plannedYield, labMethod, soilCategory, selectedFarmId, selectedFieldId, season, samples, yieldCorrections, minerals, editPlanId, saveSession, sessionRestored, sessionLoaded]);
+
   // Auto-select first farm
   useEffect(() => {
     if (farms.length > 0 && !selectedFarmId) {
@@ -121,9 +199,6 @@ export default function NewPoznanPlanPage() {
       setSelectedFieldId(fieldsForFarm[0].id);
     }
   }, [fieldsForFarm, selectedFieldId]);
-
-  // Crops loaded from hardcoded reference data (matches calculation engine)
-  // No backend call needed — FALLBACK_CROPS is the source of truth
 
   const handleCalculate = useCallback(async () => {
     setBusy(true);
@@ -179,7 +254,7 @@ export default function NewPoznanPlanPage() {
       const selectedField = fieldsForFarm.find((f) => f.id === selectedFieldId);
       const selectedCrop = crops.find((c) => c.id === crop);
       savePlan({
-        planId: `local-${Date.now()}`,
+        planId: editPlanId ?? `local-${Date.now()}`,
         crop,
         cropName: selectedCrop?.name ?? crop,
         season,
@@ -194,6 +269,10 @@ export default function NewPoznanPlanPage() {
         limingRequirement: result.limingRequirement,
         sampleCount: result.sampleCalculations.length,
         createdAt: new Date().toISOString(),
+        rawSamples: samples.filter((s) => s.P && s.K && s.Mg && s.pH),
+        rawYieldCorrections: yieldCorrections,
+        rawMinerals: minerals.filter((m) => m.name && m.dose),
+        farmId: selectedFarmId,
       });
 
       // Also persist to Firestore via Cloud Functions (emulator or production)
@@ -243,13 +322,14 @@ export default function NewPoznanPlanPage() {
         }
       }
 
+      clearSession();
       setStep('results');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Błąd obliczania');
     } finally {
       setBusy(false);
     }
-  }, [crop, labMethod, minerals, plannedYield, samples, soilCategory, yieldCorrections, selectedFieldId, selectedFarmId, season, fieldsForFarm, crops, savePlan]);
+  }, [crop, labMethod, minerals, plannedYield, samples, soilCategory, yieldCorrections, selectedFieldId, selectedFarmId, season, fieldsForFarm, crops, savePlan, editPlanId, clearSession]);
 
   const STEPS: { key: Step; label: string }[] = [
     { key: 'assumptions', label: '1. Założenia' },
@@ -260,7 +340,36 @@ export default function NewPoznanPlanPage() {
 
   return (
     <div className="space-y-6 animate-fade-in-up max-w-4xl">
-      <h1 className="font-display text-2xl font-bold text-soil-900">Nowy plan nawożenia</h1>
+      <h1 className="font-display text-2xl font-bold text-soil-900">
+        {editPlanId ? 'Edycja planu nawożenia' : 'Nowy plan nawożenia'}
+      </h1>
+
+      {/* Session restore banner */}
+      {sessionRestored && !editPlanId && step !== 'results' && (
+        <div className="flex items-center justify-between rounded-lg border border-field-200 bg-field-50 px-4 py-3 text-sm text-field-700">
+          <span>Przywrócono poprzednią sesję kalkulatora.</span>
+          <button
+            onClick={() => {
+              clearSession();
+              setCrop(FALLBACK_CROPS[0].id);
+              setPlannedYield('');
+              setLabMethod('egner');
+              setSoilCategory('srednia');
+              setSelectedFarmId('');
+              setSelectedFieldId('');
+              setSeason('2025/26');
+              setSamples([emptySample()]);
+              setYieldCorrections({ P: '0', K: '0', Mg: '0' });
+              setMinerals([]);
+              setStep('assumptions');
+              setSessionRestored(false);
+            }}
+            className="text-xs font-semibold text-field-600 hover:text-field-800 underline"
+          >
+            Zacznij od nowa
+          </button>
+        </div>
+      )}
 
       {/* Step indicator */}
       <div className="flex gap-2">
@@ -460,7 +569,7 @@ export default function NewPoznanPlanPage() {
           )}
 
           <div className="flex justify-end gap-3">
-            <button onClick={() => { setStep('assumptions'); setResults(null); }} className="rounded-lg border border-soil-200 px-4 py-2 text-sm font-medium text-soil-600 hover:bg-soil-50 transition-colors">
+            <button onClick={() => { clearSession(); setStep('assumptions'); setResults(null); setSessionRestored(false); }} className="rounded-lg border border-soil-200 px-4 py-2 text-sm font-medium text-soil-600 hover:bg-soil-50 transition-colors">
               Nowe obliczenie
             </button>
           </div>

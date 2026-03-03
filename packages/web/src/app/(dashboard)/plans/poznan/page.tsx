@@ -98,67 +98,70 @@ export default function PoznanPlansPage() {
         <div className="space-y-4">
           {mergedPlans.map((plan, index) => {
             const status = statusConfig[plan.status] ?? statusConfig.draft;
+            const isLocal = plan.source === 'local';
+            const editHref = isLocal ? `/plans/poznan/new?edit=${plan.planId}` : `/plans/poznan/${plan.planId}`;
             return (
-              <Card
-                key={plan.planId}
-                className="p-6 animate-fade-in-up"
-                style={{ animationDelay: `${index * 80}ms` } as React.CSSProperties}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-display text-lg font-bold text-soil-900">{plan.cropName}</h3>
-                    <Badge variant={status.variant}>{status.label}</Badge>
-                    {plan.source === 'firestore' && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-green-100 text-green-700">Firestore</span>
-                    )}
-                    {plan.source === 'local' && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-yellow-100 text-yellow-700">Local</span>
-                    )}
+              <Link key={plan.planId} href={editHref} className="block">
+                <Card
+                  className="p-6 animate-fade-in-up hover:shadow-md hover:border-field-300 transition-all cursor-pointer"
+                  style={{ animationDelay: `${index * 80}ms` } as React.CSSProperties}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-display text-lg font-bold text-soil-900">{plan.cropName}</h3>
+                      <Badge variant={status.variant}>{status.label}</Badge>
+                      {plan.source === 'firestore' && (
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-green-100 text-green-700">Firestore</span>
+                      )}
+                      {plan.source === 'local' && (
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-yellow-100 text-yellow-700">Local</span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm text-soil-500">{plan.season}</span>
+                      {plan.fieldName && (
+                        <span className="text-sm text-soil-400">· {plan.fieldName}</span>
+                      )}
+                      {isLocal && (
+                        <button
+                          onClick={(e) => { e.preventDefault(); e.stopPropagation(); deletePlan(plan.planId); }}
+                          className="text-xs text-red-400 hover:text-red-600 transition-colors"
+                          title="Usuń plan"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm text-soil-500">{plan.season}</span>
-                    {plan.fieldName && (
-                      <span className="text-sm text-soil-400">· {plan.fieldName}</span>
-                    )}
-                    {plan.source === 'local' && (
-                      <button
-                        onClick={() => deletePlan(plan.planId)}
-                        className="text-xs text-red-400 hover:text-red-600 transition-colors"
-                        title="Usuń plan"
-                      >
-                        ✕
-                      </button>
-                    )}
-                  </div>
-                </div>
-                <div className="flex items-center gap-6 text-sm">
-                  <div>
-                    <span className="text-soil-400">P₂O₅: </span>
-                    <span className="font-mono font-semibold text-orange-700">{Math.round(plan.fieldSummary.P2O5)}</span>
-                    <span className="text-soil-300 text-xs ml-0.5">kg/ha</span>
-                  </div>
-                  <div>
-                    <span className="text-soil-400">K₂O: </span>
-                    <span className="font-mono font-semibold text-purple-700">{Math.round(plan.fieldSummary.K2O)}</span>
-                    <span className="text-soil-300 text-xs ml-0.5">kg/ha</span>
-                  </div>
-                  <div>
-                    <span className="text-soil-400">MgO: </span>
-                    <span className="font-mono font-semibold text-teal-700">{Math.round(plan.fieldSummary.MgO)}</span>
-                    <span className="text-soil-300 text-xs ml-0.5">kg/ha</span>
-                  </div>
-                  {plan.fieldSummary.CaO > 0 && (
+                  <div className="flex items-center gap-6 text-sm">
                     <div>
-                      <span className="text-soil-400">CaO: </span>
-                      <span className="font-mono font-semibold text-amber-700">{Math.round(plan.fieldSummary.CaO)}</span>
+                      <span className="text-soil-400">P₂O₅: </span>
+                      <span className="font-mono font-semibold text-orange-700">{Math.round(plan.fieldSummary.P2O5)}</span>
                       <span className="text-soil-300 text-xs ml-0.5">kg/ha</span>
                     </div>
-                  )}
-                  <div className="ml-auto text-soil-400">
-                    {plan.sampleCount} {plan.sampleCount === 1 ? 'próbka' : 'próbek'} · {plan.plannedYield} t/ha
+                    <div>
+                      <span className="text-soil-400">K₂O: </span>
+                      <span className="font-mono font-semibold text-purple-700">{Math.round(plan.fieldSummary.K2O)}</span>
+                      <span className="text-soil-300 text-xs ml-0.5">kg/ha</span>
+                    </div>
+                    <div>
+                      <span className="text-soil-400">MgO: </span>
+                      <span className="font-mono font-semibold text-teal-700">{Math.round(plan.fieldSummary.MgO)}</span>
+                      <span className="text-soil-300 text-xs ml-0.5">kg/ha</span>
+                    </div>
+                    {plan.fieldSummary.CaO > 0 && (
+                      <div>
+                        <span className="text-soil-400">CaO: </span>
+                        <span className="font-mono font-semibold text-amber-700">{Math.round(plan.fieldSummary.CaO)}</span>
+                        <span className="text-soil-300 text-xs ml-0.5">kg/ha</span>
+                      </div>
+                    )}
+                    <div className="ml-auto text-soil-400">
+                      {plan.sampleCount} {plan.sampleCount === 1 ? 'próbka' : 'próbek'} · {plan.plannedYield} t/ha
+                    </div>
                   </div>
-                </div>
-              </Card>
+                </Card>
+              </Link>
             );
           })}
         </div>
