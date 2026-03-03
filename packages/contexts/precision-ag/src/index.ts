@@ -42,6 +42,9 @@ export type { CreatePlanCommand, AddSamplesCommand, CalculatePlanCommand, Approv
 export { calculateFullPlan } from './domain/services/PoznanCalculationEngine';
 export type { CalculationParams, SoilSampleInput, MineralFertilizerInput, OrganicFertilizerInput, SampleCalculationResult, FieldSummary, FullCalculationResult } from './domain/services/PoznanCalculationEngine';
 
+export { calculateSimpleDosagePlan, DEFAULT_CLASS_MULTIPLIERS } from './domain/services/SimpleDosageCalculator';
+export type { SimpleDosagePlanInput, SimpleDosagePlanResult, NutrientDosageInput, NutrientDosageResult, ClassificationMode, StandardNutrient, CustomRange } from './domain/services/SimpleDosageCalculator';
+
 // ---------------------------------------------------------------------------
 // Application – Command Handlers
 // ---------------------------------------------------------------------------
